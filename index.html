@@ -1,0 +1,1747 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bismillah Boutique - Premium Pakistani Women's Clothing</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      box-sizing: border-box;
+      font-family: 'Cormorant Garamond', 'Georgia', serif;
+      background: #faf8f5;
+      color: #3d3d3d;
+      line-height: 1.6;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      min-height: 100%;
+      background: #faf8f5;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: #fff;
+      padding: 1.2rem 5%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .nav-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #8b4f65;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #5d5d5d;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #8b4f65;
+    }
+
+    .cart-icon {
+      background: #8b4f65;
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+      border: none;
+    }
+
+    .cart-icon:hover {
+      background: #6e3d50;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #d4b5c0 0%, #f0e6e8 100%);
+      padding: 5rem 5%;
+      text-align: center;
+      width: 100%;
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .product-card {
+      animation: slideInUp 0.6s ease-out backwards;
+    }
+
+    .product-card:nth-child(1) { animation-delay: 0.1s; }
+    .product-card:nth-child(2) { animation-delay: 0.2s; }
+    .product-card:nth-child(3) { animation-delay: 0.3s; }
+    .product-card:nth-child(4) { animation-delay: 0.4s; }
+    .product-card:nth-child(5) { animation-delay: 0.5s; }
+    .product-card:nth-child(6) { animation-delay: 0.6s; }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      color: #8b4f65;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #5d5d5d;
+      margin-bottom: 2rem;
+    }
+
+    .cta-button {
+      background: #8b4f65;
+      color: #fff;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .cta-button:hover {
+      background: #6e3d50;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(139, 79, 101, 0.3);
+    }
+
+    /* Section Styles */
+    .section {
+      padding: 4rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #8b4f65;
+      margin-bottom: 3rem;
+      font-weight: 600;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(139, 79, 101, 0.2);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 350px;
+      background: linear-gradient(135deg, #f0e6e8 0%, #d4b5c0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dress-svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .dress-svg {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-name {
+      font-size: 1.3rem;
+      color: #3d3d3d;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .product-fabric {
+      font-size: 0.95rem;
+      color: #8b4f65;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-price {
+      font-size: 1.4rem;
+      color: #8b4f65;
+      font-weight: 700;
+    }
+
+    /* Filters */
+    .filters-container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 15px;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .filter-group label {
+      font-weight: 600;
+      color: #5d5d5d;
+      min-width: 100px;
+    }
+
+    .filter-group select {
+      padding: 0.6rem 1rem;
+      border: 2px solid #e0d5d8;
+      border-radius: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: #5d5d5d;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    .filter-group select:focus {
+      outline: none;
+      border-color: #8b4f65;
+    }
+
+    /* Product Details */
+    .product-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: #fff;
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .product-images {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .main-image {
+      width: 100%;
+      height: 500px;
+      background: linear-gradient(135deg, #f0e6e8 0%, #d4b5c0 100%);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+
+    .product-details-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .product-title {
+      font-size: 2.5rem;
+      color: #8b4f65;
+      font-weight: 700;
+    }
+
+    .product-description {
+      font-size: 1.1rem;
+      color: #5d5d5d;
+      line-height: 1.8;
+    }
+
+    .size-selector, .color-selector {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .size-option, .color-option {
+      padding: 0.7rem 1.5rem;
+      border: 2px solid #e0d5d8;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+    }
+
+    .size-option:hover, .color-option:hover,
+    .size-option.active, .color-option.active {
+      border-color: #8b4f65;
+      background: #f0e6e8;
+      color: #8b4f65;
+    }
+
+    .add-to-cart-btn {
+      background: #8b4f65;
+      color: #fff;
+      padding: 1.2rem 2rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    .add-to-cart-btn:hover {
+      background: #6e3d50;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(139, 79, 101, 0.3);
+    }
+
+    /* About Section */
+    .about-content {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      font-size: 1.2rem;
+      color: #5d5d5d;
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .value-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .value-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .value-title {
+      font-size: 1.3rem;
+      color: #8b4f65;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Contact Form */
+    .contact-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-form {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #5d5d5d;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem;
+      border: 2px solid #e0d5d8;
+      border-radius: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: #5d5d5d;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #8b4f65;
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .contact-info {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .contact-item {
+      margin: 1rem 0;
+      font-size: 1.1rem;
+      color: #5d5d5d;
+    }
+
+    .contact-item strong {
+      color: #8b4f65;
+    }
+
+    /* Cart Page */
+    .cart-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .cart-items {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #e0d5d8;
+      align-items: center;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-image {
+      width: 100px;
+      height: 120px;
+      background: linear-gradient(135deg, #f0e6e8 0%, #d4b5c0 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .cart-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .cart-item-name {
+      font-size: 1.3rem;
+      color: #3d3d3d;
+      font-weight: 600;
+    }
+
+    .cart-item-meta {
+      font-size: 0.95rem;
+      color: #8b4f65;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .qty-btn {
+      background: #e0d5d8;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      color: #5d5d5d;
+    }
+
+    .qty-btn:hover {
+      background: #8b4f65;
+      color: #fff;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #d9534f;
+      cursor: pointer;
+      font-size: 1.5rem;
+      padding: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .remove-btn:hover {
+      color: #c9302c;
+    }
+
+    .cart-summary {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .summary-row.total {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #8b4f65;
+      border-top: 2px solid #e0d5d8;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #8b4f65;
+      color: #fff;
+      padding: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    .checkout-btn:hover {
+      background: #6e3d50;
+      transform: translateY(-2px);
+    }
+
+    /* Checkout Page */
+    .checkout-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .checkout-form {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .checkout-summary {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      height: fit-content;
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .payment-option {
+      padding: 1rem;
+      border: 2px solid #e0d5d8;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .payment-option:hover,
+    .payment-option.active {
+      border-color: #8b4f65;
+      background: #f0e6e8;
+    }
+
+    .place-order-btn {
+      width: 100%;
+      background: #8b4f65;
+      color: #fff;
+      padding: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      margin-top: 2rem;
+    }
+
+    .place-order-btn:hover {
+      background: #6e3d50;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      background: #3d3d3d;
+      color: #fff;
+      padding: 3rem 5%;
+      margin-top: 4rem;
+      width: 100%;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+    }
+
+    .footer-section h3 {
+      color: #d4b5c0;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-section a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .footer-section a:hover {
+      color: #d4b5c0;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      font-size: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .social-icons a {
+      color: #fff;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #d4b5c0;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #555;
+      color: #ccc;
+    }
+
+    /* Sale Banner */
+    .sale-banner {
+      background: linear-gradient(135deg, #8b4f65 0%, #6e3d50 100%);
+      color: #fff;
+      padding: 2rem;
+      text-align: center;
+      margin: 2rem 0;
+      border-radius: 15px;
+    }
+
+    .sale-banner h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .empty-state-icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .empty-state h2 {
+      font-size: 2rem;
+      color: #5d5d5d;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+      font-size: 1.1rem;
+      color: #8b8b8b;
+      margin-bottom: 2rem;
+    }
+
+    /* Loading State */
+    .loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Success Message */
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .product-details {
+        grid-template-columns: 1fr;
+      }
+
+      .checkout-container {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .cart-item {
+        grid-template-columns: 80px 1fr;
+        gap: 1rem;
+      }
+
+      .cart-item-actions {
+        grid-column: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-container"><!-- Navigation -->
+   <nav class="navbar">
+    <div class="nav-content">
+     <div class="logo" id="brand-name">
+      Bismillah Boutique
+     </div>
+     <ul class="nav-links">
+      <li><a onclick="navigateTo('home')">Home</a></li>
+      <li><a onclick="navigateTo('products')">Shop</a></li>
+      <li><a onclick="navigateTo('about')">About Us</a></li>
+      <li><a onclick="navigateTo('contact')">Contact</a></li>
+     </ul><button class="cart-icon" onclick="navigateTo('cart')">🛍️ Cart (<span id="cart-count">0</span>)</button>
+    </div>
+   </nav><!-- Home Page -->
+   <div id="home-page" class="page"><!-- Hero Section -->
+    <section class="hero">
+     <div class="hero-content">
+      <h1 id="hero-title">Embrace Elegance with Traditional Pakistani Fashion</h1>
+      <p id="hero-subtitle">Discover our exquisite collection of Lawn, Chiffon &amp; Embroidered Suits</p><button class="cta-button" onclick="navigateTo('products')">Shop Now</button>
+     </div>
+    </section><!-- Sale Banner -->
+    <div class="section">
+     <div class="sale-banner">
+      <h2>🌸 Summer Lawn Collection 2024 🌸</h2>
+      <p>Up to 30% off on selected designs | Free delivery across Pakistan</p>
+     </div>
+    </div><!-- New Arrivals -->
+    <section class="section">
+     <h2 class="section-title">New Arrivals</h2>
+     <div class="product-grid" id="new-arrivals-grid"><!-- Sample Products -->
+      <div class="product-card" onclick="viewProduct('Embroidered Lawn Suit', 'Lawn', 'PKR 4,500', 'lawn')">
+       <div class="product-image"><img src="dress.jpg.jpeg" alt="Embroidered Lawn Suit" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Embroidered Lawn Suit
+        </div>
+        <div class="product-fabric">
+         Premium Lawn
+        </div>
+        <div class="product-price">
+         PKR 4,500
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Chiffon Party Wear', 'Chiffon', 'PKR 8,900', 'chiffon')">
+       <div class="product-image"><img src="chiffon.jpg.jpeg" alt="Chiffon Party Wear" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Chiffon Party Wear
+        </div>
+        <div class="product-fabric">
+         Luxury Chiffon
+        </div>
+        <div class="product-price">
+         PKR 8,900
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Organza Bridal Collection', 'Organza', 'PKR 15,000', 'bridal')">
+       <div class="product-image"><img src="bridal.jpg.jpg" alt="Organza Bridal Collection" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Organza Bridal Collection
+        </div>
+        <div class="product-fabric">
+         Pure Organza
+        </div>
+        <div class="product-price">
+         PKR 15,000
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Cotton Casual Wear', 'Cotton', 'PKR 3,200', 'casual')">
+       <div class="product-image"><img src="lawn.jpg.jpeg" alt="Cotton Casual Wear" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Cotton Casual Wear
+        </div>
+        <div class="product-fabric">
+         Soft Cotton
+        </div>
+        <div class="product-price">
+         PKR 3,200
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Best Selling -->
+    <section class="section">
+     <h2 class="section-title">Best Selling Suits</h2>
+     <div class="product-grid">
+      <div class="product-card" onclick="viewProduct('Eid Special Suit', 'Lawn', 'PKR 5,500', 'eid')">
+       <div class="product-image"><img src="eid.jpg.jpg" alt="Eid Special Suit" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Eid Special Suit
+        </div>
+        <div class="product-fabric">
+         Designer Lawn
+        </div>
+        <div class="product-price">
+         PKR 5,500
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Festive Embroidered', 'Chiffon', 'PKR 7,800', 'festive')">
+       <div class="product-image"><img src="office.jpg.jpeg" alt="Festive Embroidered" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Festive Embroidered
+        </div>
+        <div class="product-fabric">
+         Embroidered Chiffon
+        </div>
+        <div class="product-price">
+         PKR 7,800
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Wedding Guest Outfit', 'Organza', 'PKR 12,000', 'wedding')">
+       <div class="product-image"><img src="weading.jpg.jpeg" alt="Wedding Guest Outfit" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Wedding Guest Outfit
+        </div>
+        <div class="product-fabric">
+         Designer Organza
+        </div>
+        <div class="product-price">
+         PKR 12,000
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Modest Abaya', 'Crepe', 'PKR 4,000', 'abaya')">
+       <div class="product-image"><img src="abaya.jpg.jpg" alt="Modest Abaya" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Modest Abaya
+        </div>
+        <div class="product-fabric">
+         Crepe Fabric
+        </div>
+        <div class="product-price">
+         PKR 4,000
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Products Listing Page -->
+   <div id="products-page" class="page hidden">
+    <section class="section">
+     <h2 class="section-title">Women's Pakistani Dresses</h2><!-- Filters -->
+     <div class="filters-container">
+      <div class="filter-group"><label>Category:</label> <select id="filter-category" onchange="applyFilters()"> <option value="all">All Categories</option> <option value="lawn">Lawn Suits</option> <option value="chiffon">Chiffon Suits</option> <option value="organza">Organza Dresses</option> <option value="bridal">Bridal Wear</option> <option value="party">Party Wear</option> <option value="casual">Casual Wear</option> </select>
+      </div>
+      <div class="filter-group"><label>Size:</label> <select id="filter-size" onchange="applyFilters()"> <option value="all">All Sizes</option> <option value="s">Small</option> <option value="m">Medium</option> <option value="l">Large</option> <option value="xl">Extra Large</option> </select>
+      </div>
+      <div class="filter-group"><label>Sort By:</label> <select id="sort-products" onchange="sortProducts()"> <option value="newest">Newest First</option> <option value="popular">Most Popular</option> <option value="low">Price: Low to High</option> <option value="high">Price: High to Low</option> </select>
+      </div>
+     </div><!-- Products Grid -->
+     <div class="product-grid">
+      <div class="product-card" onclick="viewProduct('Premium Lawn Collection', 'Lawn', 'PKR 4,800', 'lawn2')">
+       <div class="product-image"><img src="dress.jpg.jpeg" alt="Premium Lawn Collection" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Premium Lawn Collection
+        </div>
+        <div class="product-fabric">
+         3-Piece Lawn
+        </div>
+        <div class="product-price">
+         PKR 4,800
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Luxury Chiffon Suit', 'Chiffon', 'PKR 9,500', 'chiffon2')">
+       <div class="product-image"><img src="chiffon.jpg.jpeg" alt="Luxury Chiffon Suit" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Luxury Chiffon Suit
+        </div>
+        <div class="product-fabric">
+         Designer Chiffon
+        </div>
+        <div class="product-price">
+         PKR 9,500
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Bridal Heavy Dress', 'Organza', 'PKR 18,000', 'bridal2')">
+       <div class="product-image"><img src="bridal.jpg.jpg" alt="Bridal Heavy Dress" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Bridal Heavy Dress
+        </div>
+        <div class="product-fabric">
+         Bridal Organza
+        </div>
+        <div class="product-price">
+         PKR 18,000
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Party Wear Gown', 'Chiffon', 'PKR 11,000', 'party')">
+       <div class="product-image"><img src="partywear.jpg.jpg" alt="Party Wear Gown" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Party Wear Gown
+        </div>
+        <div class="product-fabric">
+         Embellished Chiffon
+        </div>
+        <div class="product-price">
+         PKR 11,000
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Summer Lawn Print', 'Lawn', 'PKR 3,800', 'summer')">
+       <div class="product-image"><img src="lawn.jpg.jpeg" alt="Summer Lawn Print" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Summer Lawn Print
+        </div>
+        <div class="product-fabric">
+         Printed Lawn
+        </div>
+        <div class="product-price">
+         PKR 3,800
+        </div>
+       </div>
+      </div>
+      <div class="product-card" onclick="viewProduct('Formal Office Wear', 'Cotton', 'PKR 4,200', 'formal')">
+       <div class="product-image"><img src="office.jpg.jpeg" alt="Formal Office Wear" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+       </div>
+       <div class="product-info">
+        <div class="product-name">
+         Formal Office Wear
+        </div>
+        <div class="product-fabric">
+         Premium Cotton
+        </div>
+        <div class="product-price">
+         PKR 4,200
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Product Details Page -->
+   <div id="product-details-page" class="page hidden">
+    <section class="section"><button class="cta-button" onclick="navigateTo('products')" style="margin-bottom: 2rem;">← Back to Products</button>
+     <div class="product-details">
+      <div class="product-images">
+       <div class="main-image" id="detail-image">
+        <svg class="dress-svg" viewbox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><path d="M100 30 L70 60 L60 90 L60 250 L80 270 L120 270 L140 250 L140 90 L130 60 Z" fill="#d4a5b5" stroke="#8b4f65" stroke-width="2" /> <circle cx="70" cy="120" r="8" fill="#8b4f65" /> <circle cx="90" cy="135" r="8" fill="#8b4f65" /> <circle cx="110" cy="135" r="8" fill="#8b4f65" /> <circle cx="130" cy="120" r="8" fill="#8b4f65" /> <path d="M85 70 Q100 80 115 70" stroke="#8b4f65" stroke-width="2" fill="none" /> <line x1="100" y1="90" x2="100" y2="250" stroke="#c9909f" stroke-width="1" opacity="0.5" />
+        </svg>
+       </div>
+      </div>
+      <div class="product-details-content">
+       <h1 class="product-title" id="detail-name">Embroidered Lawn Suit</h1>
+       <div class="product-price" id="detail-price" style="font-size: 2rem; margin: 1rem 0;">
+        PKR 4,500
+       </div>
+       <p class="product-description" id="detail-fabric">Premium quality lawn fabric with intricate embroidery. This 3-piece unstitched suit includes shirt, dupatta, and trouser. Perfect for summer wear with beautiful floral patterns and hand-embellished neckline.</p>
+       <div>
+        <h3 style="color: #8b4f65; margin-bottom: 1rem;">Select Size</h3>
+        <div class="size-selector" id="size-selector"><button class="size-option active" data-size="S">Small</button> <button class="size-option" data-size="M">Medium</button> <button class="size-option" data-size="L">Large</button> <button class="size-option" data-size="XL">Extra Large</button>
+        </div>
+       </div>
+       <div>
+        <h3 style="color: #8b4f65; margin-bottom: 1rem;">Select Color</h3>
+        <div class="color-selector" id="color-selector"><button class="color-option active" data-color="Pink">Pink</button> <button class="color-option" data-color="Maroon">Maroon</button> <button class="color-option" data-color="Beige">Beige</button> <button class="color-option" data-color="White">White</button>
+        </div>
+       </div><button class="add-to-cart-btn" onclick="addToCart()">Add to Cart</button>
+       <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #e0d5d8;">
+        <h3 style="color: #8b4f65; margin-bottom: 1rem;">Product Details</h3>
+        <p>✓ Unstitched 3-piece suit</p>
+        <p>✓ Model height: 5'6" wearing Medium</p>
+        <p>✓ Free delivery across Pakistan</p>
+        <p>✓ 7-day return policy</p>
+        <p>✓ Cash on Delivery available</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- About Page -->
+   <div id="about-page" class="page hidden">
+    <section class="section">
+     <h2 class="section-title">About Bismillah Boutique</h2>
+     <div class="about-content">
+      <p>Founded with a passion for traditional Pakistani fashion, Bismillah Boutique has been serving women across Pakistan with the finest collection of lawn, chiffon, and embroidered suits since our establishment.</p>
+      <p>We believe in preserving the rich heritage of Pakistani fashion while embracing modern designs and trends. Every piece in our collection is carefully curated to ensure the highest quality, comfort, and elegance.</p>
+      <p>Our mission is to make every woman feel confident, beautiful, and modest in our traditional yet contemporary designs.</p>
+      <div class="values-grid">
+       <div class="value-card">
+        <div class="value-icon">
+         ✨
+        </div>
+        <div class="value-title">
+         Quality
+        </div>
+        <p>Premium fabrics and finest craftsmanship</p>
+       </div>
+       <div class="value-card">
+        <div class="value-icon">
+         🌸
+        </div>
+        <div class="value-title">
+         Comfort
+        </div>
+        <p>Designed for all-day comfort and ease</p>
+       </div>
+       <div class="value-card">
+        <div class="value-icon">
+         🧕
+        </div>
+        <div class="value-title">
+         Modesty
+        </div>
+        <p>Elegant designs respecting tradition</p>
+       </div>
+       <div class="value-card">
+        <div class="value-icon">
+         👗
+        </div>
+        <div class="value-title">
+         Elegance
+        </div>
+        <p>Timeless styles with modern touches</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Contact Page -->
+   <div id="contact-page" class="page hidden">
+    <section class="section">
+     <h2 class="section-title">Contact Us</h2>
+     <div class="contact-content">
+      <form class="contact-form" onsubmit="submitContact(event)">
+       <div class="form-group"><label for="contact-name">Your Name</label> <input type="text" id="contact-name" required placeholder="Enter your full name">
+       </div>
+       <div class="form-group"><label for="contact-email">Email Address</label> <input type="email" id="contact-email" required placeholder="your.email@example.com">
+       </div>
+       <div class="form-group"><label for="contact-phone">Phone Number</label> <input type="tel" id="contact-phone" required placeholder="+92 300 1234567">
+       </div>
+       <div class="form-group"><label for="contact-message">Your Message</label> <textarea id="contact-message" required placeholder="Tell us how we can help you..."></textarea>
+       </div><button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+      </form>
+      <div class="contact-info">
+       <div class="contact-item"><strong>WhatsApp:</strong> <span id="whatsapp-display">+92 300 1234567</span>
+       </div>
+       <div class="contact-item"><strong>Email:</strong> <span id="email-display">info@bismillahboutique.com</span>
+       </div>
+       <div class="contact-item"><strong>Phone:</strong> <span id="phone-display">+92 300 1234567</span>
+       </div>
+       <div class="contact-item"><strong>Address:</strong> <span id="address-display">Main Boulevard, Lahore, Pakistan</span>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Cart Page -->
+   <div id="cart-page" class="page hidden">
+    <section class="section">
+     <h2 class="section-title">Shopping Cart</h2>
+     <div class="cart-container">
+      <div class="cart-items" id="cart-items-container"><!-- Cart items will be dynamically loaded -->
+      </div>
+      <div class="cart-summary">
+       <h3 style="color: #8b4f65; margin-bottom: 1.5rem;">Order Summary</h3>
+       <div class="summary-row"><span>Subtotal:</span> <span id="cart-subtotal">PKR 0</span>
+       </div>
+       <div class="summary-row"><span>Delivery:</span> <span>Free</span>
+       </div>
+       <div class="summary-row total"><span>Total:</span> <span id="cart-total">PKR 0</span>
+       </div><button class="checkout-btn" onclick="navigateTo('checkout')">Proceed to Checkout</button>
+      </div>
+     </div>
+    </section>
+   </div><!-- Checkout Page -->
+   <div id="checkout-page" class="page hidden">
+    <section class="section">
+     <h2 class="section-title">Checkout</h2>
+     <div class="checkout-container">
+      <form class="checkout-form" onsubmit="placeOrder(event)">
+       <h3 style="color: #8b4f65; margin-bottom: 1.5rem;">Delivery Information</h3>
+       <div class="form-group"><label for="checkout-name">Full Name</label> <input type="text" id="checkout-name" required placeholder="Enter your full name">
+       </div>
+       <div class="form-group"><label for="checkout-email">Email Address</label> <input type="email" id="checkout-email" required placeholder="your.email@example.com">
+       </div>
+       <div class="form-group"><label for="checkout-phone">Phone Number</label> <input type="tel" id="checkout-phone" required placeholder="+92 300 1234567">
+       </div>
+       <div class="form-group"><label for="checkout-address">Delivery Address</label> <textarea id="checkout-address" required placeholder="Enter complete delivery address"></textarea>
+       </div>
+       <div class="form-group"><label for="checkout-city">City</label> <input type="text" id="checkout-city" required placeholder="e.g., Lahore, Karachi, Islamabad">
+       </div>
+       <h3 style="color: #8b4f65; margin: 2rem 0 1rem;">Payment Method</h3>
+       <div class="payment-options"><label class="payment-option active"> <input type="radio" name="payment" value="cod" checked style="margin-right: 0.5rem;"> Cash on Delivery </label> <label class="payment-option"> <input type="radio" name="payment" value="bank" style="margin-right: 0.5rem;"> Bank Transfer </label>
+       </div><button type="submit" class="place-order-btn">Place Order</button>
+      </form>
+      <div class="checkout-summary">
+       <h3 style="color: #8b4f65; margin-bottom: 1.5rem;">Order Summary</h3>
+       <div id="checkout-items-list"></div>
+       <div class="summary-row" style="margin-top: 1.5rem;"><span>Subtotal:</span> <span id="checkout-subtotal">PKR 0</span>
+       </div>
+       <div class="summary-row"><span>Delivery:</span> <span>Free</span>
+       </div>
+       <div class="summary-row total"><span>Total:</span> <span id="checkout-total">PKR 0</span>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Footer -->
+   <footer class="footer">
+    <div class="footer-content">
+     <div class="footer-section">
+      <h3 id="footer-brand">Bismillah Boutique</h3>
+      <p>Your destination for premium Pakistani women's clothing. Quality, elegance, and tradition in every stitch.</p>
+      <div class="social-icons"><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">📘</a> <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">📷</a> <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">💬</a>
+      </div>
+     </div>
+     <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+       <li><a onclick="navigateTo('home')">Home</a></li>
+       <li><a onclick="navigateTo('products')">Shop</a></li>
+       <li><a onclick="navigateTo('about')">About Us</a></li>
+       <li><a onclick="navigateTo('contact')">Contact</a></li>
+      </ul>
+     </div>
+     <div class="footer-section">
+      <h3>Categories</h3>
+      <ul>
+       <li><a>Lawn Suits</a></li>
+       <li><a>Chiffon Collection</a></li>
+       <li><a>Bridal Wear</a></li>
+       <li><a>Party Wear</a></li>
+       <li><a>Casual Wear</a></li>
+      </ul>
+     </div>
+     <div class="footer-section">
+      <h3>Customer Service</h3>
+      <ul>
+       <li><a>Shipping Policy</a></li>
+       <li><a>Return Policy</a></li>
+       <li><a>Size Guide</a></li>
+       <li><a>FAQ</a></li>
+      </ul>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>© 2024 Bismillah Boutique. All rights reserved. Designed with 💖 for Pakistani Fashion</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      brand_name: "Bismillah Boutique",
+      hero_title: "Embrace Elegance with Traditional Pakistani Fashion",
+      hero_subtitle: "Discover our exquisite collection of Lawn, Chiffon & Embroidered Suits",
+      whatsapp_number: "+92 300 1234567",
+      email_address: "info@bismillahboutique.com",
+      phone_number: "+92 300 1234567",
+      store_address: "Main Boulevard, Lahore, Pakistan"
+    };
+
+    let currentPage = 'home';
+    let selectedSize = 'M';
+    let selectedColor = 'Pink';
+    let currentProduct = null;
+    let cartItems = [];
+
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        cartItems = data;
+        updateCartDisplay();
+        updateCartCount();
+      }
+    };
+
+    // Initialize SDKs
+    async function initializeSdks() {
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error("Failed to initialize Data SDK");
+        }
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            const brandName = config.brand_name || defaultConfig.brand_name;
+            const heroTitle = config.hero_title || defaultConfig.hero_title;
+            const heroSubtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+            const whatsapp = config.whatsapp_number || defaultConfig.whatsapp_number;
+            const email = config.email_address || defaultConfig.email_address;
+            const phone = config.phone_number || defaultConfig.phone_number;
+            const address = config.store_address || defaultConfig.store_address;
+
+            document.getElementById('brand-name').textContent = brandName;
+            document.getElementById('footer-brand').textContent = brandName;
+            document.getElementById('hero-title').textContent = heroTitle;
+            document.getElementById('hero-subtitle').textContent = heroSubtitle;
+            document.getElementById('whatsapp-display').textContent = whatsapp;
+            document.getElementById('email-display').textContent = email;
+            document.getElementById('phone-display').textContent = phone;
+            document.getElementById('address-display').textContent = address;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["brand_name", config.brand_name || defaultConfig.brand_name],
+            ["hero_title", config.hero_title || defaultConfig.hero_title],
+            ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+            ["whatsapp_number", config.whatsapp_number || defaultConfig.whatsapp_number],
+            ["email_address", config.email_address || defaultConfig.email_address],
+            ["phone_number", config.phone_number || defaultConfig.phone_number],
+            ["store_address", config.store_address || defaultConfig.store_address]
+          ])
+        });
+      }
+    }
+
+    // Navigation
+    function navigateTo(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`${page}-page`).classList.remove('hidden');
+      currentPage = page;
+      window.scrollTo(0, 0);
+
+      if (page === 'cart') {
+        updateCartDisplay();
+      } else if (page === 'checkout') {
+        updateCheckoutDisplay();
+      }
+    }
+
+    // Product Details
+    function viewProduct(name, fabric, price, dressType) {
+      currentProduct = { name, fabric, price, dressType };
+      document.getElementById('detail-name').textContent = name;
+      document.getElementById('detail-price').textContent = price;
+      
+      const dressDesigns = {
+        'lawn': '<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80" alt="Lawn Suit" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'chiffon': '<img src="https://images.unsplash.com/photo-1583391733981-5afd6f908c64?w=600&q=80" alt="Chiffon Suit" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'bridal': '<img src="https://images.unsplash.com/photo-1617021372664-2a71e3f3a8a6?w=600&q=80" alt="Bridal Dress" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'casual': '<img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" alt="Casual Wear" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'eid': '<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80" alt="Eid Special" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'festive': '<img src="https://images.unsplash.com/photo-1583391733981-5afd6f908c64?w=600&q=80" alt="Festive Wear" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'wedding': '<img src="https://images.unsplash.com/photo-1617021372664-2a71e3f3a8a6?w=600&q=80" alt="Wedding Outfit" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'abaya': '<img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" alt="Abaya" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'lawn2': '<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80" alt="Lawn Collection" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'chiffon2': '<img src="https://images.unsplash.com/photo-1583391733981-5afd6f908c64?w=600&q=80" alt="Chiffon Suit" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'bridal2': '<img src="https://images.unsplash.com/photo-1617021372664-2a71e3f3a8a6?w=600&q=80" alt="Bridal Dress" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'party': '<img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" alt="Party Wear" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'summer': '<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80" alt="Summer Lawn" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">',
+        'formal': '<img src="https://images.unsplash.com/photo-1583391733981-5afd6f908c64?w=600&q=80" alt="Formal Wear" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;" onerror="this.style.display=\'none\';">'
+      };
+      
+      document.getElementById('detail-image').innerHTML = dressDesigns[dressType] || dressDesigns['lawn'];
+      document.getElementById('detail-fabric').textContent = `Premium quality ${fabric.toLowerCase()} fabric with intricate embroidery. This 3-piece unstitched suit includes shirt, dupatta, and trouser. Perfect for all occasions with beautiful patterns and hand-embellished details.`;
+      
+      navigateTo('product-details');
+
+      // Reset selections
+      document.querySelectorAll('.size-option').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.size === 'M') btn.classList.add('active');
+      });
+      document.querySelectorAll('.color-option').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.color === 'Pink') btn.classList.add('active');
+      });
+      selectedSize = 'M';
+      selectedColor = 'Pink';
+    }
+
+    // Size and Color Selection
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('size-option')) {
+        document.querySelectorAll('.size-option').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        selectedSize = e.target.dataset.size;
+      }
+      if (e.target.classList.contains('color-option')) {
+        document.querySelectorAll('.color-option').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        selectedColor = e.target.dataset.color;
+      }
+    });
+
+    // Add to Cart
+    async function addToCart() {
+      if (!currentProduct || !window.dataSdk) return;
+
+      if (cartItems.length >= 999) {
+        showMessage("Maximum limit of 999 items reached. Please remove some items first.");
+        return;
+      }
+
+      const btn = document.querySelector('.add-to-cart-btn');
+      btn.textContent = 'Adding...';
+      btn.disabled = true;
+
+      const priceNum = parseInt(currentProduct.price.replace(/[^0-9]/g, ''));
+      
+      const cartItem = {
+        id: Date.now().toString(),
+        product_name: currentProduct.name,
+        category: currentProduct.fabric,
+        fabric: currentProduct.fabric,
+        price: priceNum,
+        quantity: 1,
+        size: selectedSize,
+        color: selectedColor,
+        image_url: currentProduct.dressType
+      };
+
+      const result = await window.dataSdk.create(cartItem);
+      
+      btn.disabled = false;
+      
+      if (result.isOk) {
+        btn.textContent = '✓ Added to Cart';
+        setTimeout(() => {
+          btn.textContent = 'Add to Cart';
+        }, 2000);
+      } else {
+        btn.textContent = 'Add to Cart';
+        showMessage("Failed to add item to cart. Please try again.");
+      }
+    }
+
+    // Update Cart Display
+    function updateCartDisplay() {
+      const container = document.getElementById('cart-items-container');
+      
+      if (cartItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🛍️</div>
+            <h2>Your cart is empty</h2>
+            <p>Add some beautiful dresses to your cart!</p>
+            <button class="cta-button" onclick="navigateTo('products')">Continue Shopping</button>
+          </div>
+        `;
+        document.getElementById('cart-subtotal').textContent = 'PKR 0';
+        document.getElementById('cart-total').textContent = 'PKR 0';
+        return;
+      }
+
+      const existingItems = new Map(
+        [...container.querySelectorAll('.cart-item')].map(el => [el.dataset.itemId, el])
+      );
+
+      const fragment = document.createDocumentFragment();
+      cartItems.forEach(item => {
+        if (existingItems.has(item.id)) {
+          const existingEl = existingItems.get(item.id);
+          existingEl.querySelector('.cart-item-name').textContent = item.product_name;
+          existingEl.querySelector('.cart-item-meta').innerHTML = `${item.fabric} | Size: ${item.size} | Color: ${item.color}`;
+          existingEl.querySelector('.qty-value').textContent = item.quantity;
+          existingEl.querySelector('.cart-item-price').textContent = `PKR ${(item.price * item.quantity).toLocaleString()}`;
+          existingItems.delete(item.id);
+        } else {
+          const itemEl = createCartItemElement(item);
+          fragment.appendChild(itemEl);
+        }
+      });
+
+      existingItems.forEach(el => el.remove());
+      if (fragment.children.length > 0) {
+        container.appendChild(fragment);
+      }
+
+      updateCartSummary();
+    }
+
+    function createCartItemElement(item) {
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.dataset.itemId = item.id;
+      
+      const dressDesigns = {
+        'lawn': '<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&q=80" alt="Lawn" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'chiffon': '<img src="https://images.unsplash.com/photo-1583391733981-5afd6f908c64?w=300&q=80" alt="Chiffon" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'bridal': '<img src="https://images.unsplash.com/photo-1617021372664-2a71e3f3a8a6?w=300&q=80" alt="Bridal" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'casual': '<img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&q=80" alt="Casual" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'eid': '<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&q=80" alt="Eid" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'festive': '<img src="https://images.unsplash.com/photo-1583391733981-5afd6f908c64?w=300&q=80" alt="Festive" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'wedding': '<img src="https://images.unsplash.com/photo-1617021372664-2a71e3f3a8a6?w=300&q=80" alt="Wedding" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'abaya': '<img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&q=80" alt="Abaya" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'lawn2': '<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&q=80" alt="Lawn" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'chiffon2': '<img src="https://images.unsplash.com/photo-1583391733981-5afd6f908c64?w=300&q=80" alt="Chiffon" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'bridal2': '<img src="https://images.unsplash.com/photo-1617021372664-2a71e3f3a8a6?w=300&q=80" alt="Bridal" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'party': '<img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&q=80" alt="Party" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'summer': '<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&q=80" alt="Summer" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">',
+        'formal': '<img src="https://images.unsplash.com/photo-1583391733981-5afd6f908c64?w=300&q=80" alt="Formal" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display=\'none\';">'
+      };
+      
+      const dressType = item.image_url || 'lawn';
+      const svgContent = dressDesigns[dressType] || dressDesigns['lawn'];
+      
+      div.innerHTML = `
+        <div class="cart-item-image">${svgContent}</div>
+        <div class="cart-item-details">
+          <div class="cart-item-name">${item.product_name}</div>
+          <div class="cart-item-meta">${item.fabric} | Size: ${item.size} | Color: ${item.color}</div>
+          <div class="cart-item-price">PKR ${(item.price * item.quantity).toLocaleString()}</div>
+        </div>
+        <div class="cart-item-actions">
+          <div class="quantity-controls">
+            <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">−</button>
+            <span class="qty-value">${item.quantity}</span>
+            <button class="qty-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart('${item.id}')">🗑️</button>
+        </div>
+      `;
+      return div;
+    }
+
+    function updateCartSummary() {
+      const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      document.getElementById('cart-subtotal').textContent = `PKR ${subtotal.toLocaleString()}`;
+      document.getElementById('cart-total').textContent = `PKR ${subtotal.toLocaleString()}`;
+    }
+
+    function updateCartCount() {
+      const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    // Update Quantity
+    async function updateQuantity(itemId, change) {
+      const item = cartItems.find(i => i.id === itemId);
+      if (!item || !window.dataSdk) return;
+
+      const newQuantity = item.quantity + change;
+      if (newQuantity < 1) return;
+
+      const updatedItem = { ...item, quantity: newQuantity };
+      
+      const result = await window.dataSdk.update(updatedItem);
+      if (!result.isOk) {
+        showMessage("Failed to update quantity. Please try again.");
+      }
+    }
+
+    // Remove from Cart
+    async function removeFromCart(itemId) {
+      const item = cartItems.find(i => i.id === itemId);
+      if (!item || !window.dataSdk) return;
+
+      const result = await window.dataSdk.delete(item);
+      if (!result.isOk) {
+        showMessage("Failed to remove item. Please try again.");
+      }
+    }
+
+    // Checkout Display
+    function updateCheckoutDisplay() {
+      const itemsList = document.getElementById('checkout-items-list');
+      itemsList.innerHTML = cartItems.map(item => `
+        <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e0d5d8;">
+          <div style="font-weight: 600;">${item.product_name}</div>
+          <div style="font-size: 0.9rem; color: #8b4f65;">Qty: ${item.quantity} × PKR ${item.price.toLocaleString()}</div>
+        </div>
+      `).join('');
+
+      const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      document.getElementById('checkout-subtotal').textContent = `PKR ${subtotal.toLocaleString()}`;
+      document.getElementById('checkout-total').textContent = `PKR ${subtotal.toLocaleString()}`;
+    }
+
+    // Place Order
+    async function placeOrder(event) {
+      event.preventDefault();
+      
+      if (cartItems.length === 0) {
+        showMessage("Your cart is empty!");
+        return;
+      }
+
+      const btn = event.target.querySelector('.place-order-btn');
+      btn.textContent = 'Processing Order...';
+      btn.disabled = true;
+
+      // Simulate order processing
+      setTimeout(async () => {
+        // Clear cart
+        for (const item of cartItems) {
+          await window.dataSdk.delete(item);
+        }
+
+        btn.disabled = false;
+        btn.textContent = 'Place Order';
+        
+        // Show success and redirect
+        showMessage("Order placed successfully! Thank you for shopping at Bismillah Boutique.");
+        event.target.reset();
+        
+        setTimeout(() => {
+          navigateTo('home');
+        }, 2000);
+      }, 1500);
+    }
+
+    // Contact Form
+    function submitContact(event) {
+      event.preventDefault();
+      
+      const btn = event.target.querySelector('.cta-button');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+        showMessage("Thank you! We'll get back to you soon.");
+        event.target.reset();
+      }, 1500);
+    }
+
+    // Filters (UI only - no actual filtering)
+    function applyFilters() {
+      // In a real app, this would filter products
+      console.log('Filters applied');
+    }
+
+    function sortProducts() {
+      // In a real app, this would sort products
+      console.log('Products sorted');
+    }
+
+    // Show Message
+    function showMessage(message) {
+      const existingMsg = document.querySelector('.success-message');
+      if (existingMsg) existingMsg.remove();
+
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'success-message';
+      msgDiv.textContent = message;
+      document.querySelector('.app-container').insertBefore(msgDiv, document.querySelector('.navbar').nextSibling);
+
+      setTimeout(() => msgDiv.remove(), 4000);
+    }
+
+    // Payment option selection
+    document.addEventListener('change', (e) => {
+      if (e.target.name === 'payment') {
+        document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+        e.target.closest('.payment-option').classList.add('active');
+      }
+    });
+
+    // Initialize on page load
+    initializeSdks();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a798764165d9077',t:'MTc2NDY2NDkyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
